@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en" style="font-size: 43.2%; --global-font: TCCC Unity,Arial,sans-serif; overflow: hidden;"><head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/codxNewLogo.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="NucliOS - From data to decisions.">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://prod-apnortheast-a.online.tableau.com https://static.zdassets.com https://maps.googleapis.com/ https://cdn.plot.ly https://codex-plotly.azureedge.net https://ajax.googleapis.com / blob:">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/codx-box-new-logo.svg">
+  <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+  <!--     Fonts and icons     -->
+  <link href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" rel="stylesheet">
+  <link href="/index.css" rel="stylesheet">
+  <!-- <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,700&display=swap"
+    /> -->
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    /* @import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100;300;500&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;500&display=swap"); */
+  </style>
+  <style>
+    html, body {
+      font-size: 62.5%;
+      /*62.5% of 16px = 10px*/
+      min-height: 640px;
+      min-width: 768px;
+      font-family: var(--global-font);
+      width: 100%;
+      height: 100%;
+      position: relative;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .container {
+      height: 100%;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .zenDeskToggle {
+      left: 10px;
+      color: black;
+      width: 20px;
+      bottom: 60px;
+      cursor: pointer;
+      height: 20px;
+      display: flex;
+      position: fixed;
+      font-size: 15px;
+      background: white;
+      align-items: center;
+      border-radius: 10px;
+      justify-content: center;
+      z-index: 10;
+      border: 1px solid black;
+      display: none;
+      font-weight: bold;
+      transition: 0.5s;
+    }
+
+    .zenDeskToggle:hover {
+      opacity: 0.5;
+    }
+
+    #launcher {
+      display: none !important;
+    }
+
+    @media screen and (max-width: 1920px) {
+      html {
+        min-width: 100%;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      body svg[class|="MuiSvgIcon-root"] {
+        width: 2.2rem !important
+      }
+    }
+  </style>
+
+  <!--
+      Notice the use of  in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+  <title>NucliOS</title>
+  <!--
+            Static import plotly file code commented. We are using CDN minified version of ploytly
+        -->
+  <!-- <script async src="/plotly-latest.min.js"></script> -->
+  <!-- <script fetchpriority="high" src="https://cdn.plot.ly/plotly-2.18.0.min.js" charset="utf-8"></script> -->
+
+  <!-- <script src="/plotly-latest.min.js"></script> -->
+  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
+  <script src="https://prod-apnortheast-a.online.tableau.com/javascripts/api/tableau-2.min.js"></script><script src="https://prod-apnortheast-a.online.tableau.com/javascripts/api/tableau-2.9.2.min.js"></script>
+  <!-- removing pageinit async to check mobile view load -->
+  <script src="/pageInit.js"></script>
+  <script src="/main.js"></script>
+  <script type="module" crossorigin="" src="/assets/index-69d91672.js"></script>
+  <link rel="stylesheet" href="/assets/index-79b753aa.css">
+<style>.rg-input{position:absolute;top:0;left:0;resize:none;overflow-y:hidden;box-sizing:border-box;text-align:center;width:100%;height:100%;background:transparent;border:none;padding:0;outline:none;color:inherit;font-size:inherit;font-family:inherit}</style><style type="text/css">.rfm-marquee-container {
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  width: var(--width);
+  transform: var(--transform);
+}
+.rfm-marquee-container:hover div {
+  animation-play-state: var(--pause-on-hover);
+}
+.rfm-marquee-container:active div {
+  animation-play-state: var(--pause-on-click);
+}
+
+.rfm-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.rfm-overlay::before, .rfm-overlay::after {
+  background: linear-gradient(to right, var(--gradient-color), rgba(255, 255, 255, 0));
+  content: "";
+  height: 100%;
+  position: absolute;
+  width: var(--gradient-width);
+  z-index: 2;
+  pointer-events: none;
+  touch-action: none;
+}
+.rfm-overlay::after {
+  right: 0;
+  top: 0;
+  transform: rotateZ(180deg);
+}
+.rfm-overlay::before {
+  left: 0;
+  top: 0;
+}
+
+.rfm-marquee {
+  flex: 0 0 auto;
+  min-width: var(--min-width);
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  animation: scroll var(--duration) linear var(--delay) var(--iteration-count);
+  animation-play-state: var(--play);
+  animation-delay: var(--delay);
+  animation-direction: var(--direction);
+}
+@keyframes scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.rfm-initial-child-container {
+  flex: 0 0 auto;
+  display: flex;
+  min-width: auto;
+  flex-direction: row;
+  align-items: center;
+}
+
+.rfm-child {
+  transform: var(--transform);
+}</style><style data-jss="" data-meta="makeStyles">
+.jss120 {
+  fill: rgb(30, 0, 63);
+  z-index: 1;
+}
+.jss121 {
+  top: 50%;
+  left: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+</style><style data-jss="" data-meta="makeStyles">
+.jss126 {
+  fill: rgb(30, 0, 63);
+  z-index: 1;
+}
+.jss127 {
+  top: 50%;
+  left: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+</style><style data-jss="" data-meta="makeStyles">
+.jss122 {
+  height: 100%;
+  background: #FFFFFF;
+}
+.jss123 {
+  height: 100%;
+  background: #FFFFFF;
+}
+</style><script src="https://cdn.plot.ly/plotly-2.18.0.min.js"></script><style id="plotly.js-style-global"></style><link rel="modulepreload" as="script" crossorigin="" href="/assets/login-page-3d72b180.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/Footer-85bd4aae.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/Nuclios-69146fa4.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/Visibility-ec46a04b.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/login_bg-604adb2f.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/LogoSkoutCoke-5f7b3b6d.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/MainPage-97ca2971.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/App-7d5cf810.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/index-69d91672.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/appStyle-6065a4f0.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/UserRoles-4c320c52.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/AddCircleOutlineOutlined-fb8ca8c5.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/WarningRounded-3dd90db7.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/DeleteOutline-93ad1fa7.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/AdminTable-339d950b.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/SearchOutlined-49da06e6.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/Person-d4bc8358.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/app_admin-16b3ce47.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/Container-d43c57f4.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/EditOutlined-53baad7c.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/keysIn-39a18103.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/DeleteOutline-fa0519c0.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/toInteger-a188ebaf.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/CardHeader-0713c279.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/Delete-ea0c95a6.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/ReportDetails-04ebfa03.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/codx-new-logo-36b0d447.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/mathco-logo-lightbg-967b0bc0.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/QueryOutput-493fbdd2.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/Mic-67b83cbb.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/minerva-dark-bg-78746d1f.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/MinervaChatbot-ba35ba4e.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/Clear-49c8acc2.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/AccessDenied-b5a1b2bc.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/PageNotFound-53aafca2.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/NotificationWorkspace-428ae2c1.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/KeyboardArrowRight-cbfe584e.js"><link rel="stylesheet" href="/assets/App-af6721e2.css"></head>
+
+<body style="overflow: hidden;">
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root" class="container"><div class="jss122"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid" height="60" width="60" data-testid="spinner" class="jss126 jss127"><g><circle cx="73.801" cy="68.263" r="5"><animateTransform attributeName="transform" type="rotate" calcMode="spline" values="0 50 50;360 50 50" times="0;1" keySplines="0.5 0 0.5 1" repeatCount="indefinite" dur="1.4925373134328357s" begin="0s"></animateTransform></circle><circle cx="68.263" cy="73.801" r="5"><animateTransform attributeName="transform" type="rotate" calcMode="spline" values="0 50 50;360 50 50" times="0;1" keySplines="0.5 0 0.5 1" repeatCount="indefinite" dur="1.4925373134328357s" begin="-0.062s"></animateTransform></circle><circle cx="61.481" cy="77.716" r="5"><animateTransform attributeName="transform" type="rotate" calcMode="spline" values="0 50 50;360 50 50" times="0;1" keySplines="0.5 0 0.5 1" repeatCount="indefinite" dur="1.4925373134328357s" begin="-0.125s"></animateTransform></circle><circle cx="53.916" cy="79.743" r="5"><animateTransform attributeName="transform" type="rotate" calcMode="spline" values="0 50 50;360 50 50" times="0;1" keySplines="0.5 0 0.5 1" repeatCount="indefinite" dur="1.4925373134328357s" begin="-0.187s"></animateTransform></circle><circle cx="46.084" cy="79.743" r="5"><animateTransform attributeName="transform" type="rotate" calcMode="spline" values="0 50 50;360 50 50" times="0;1" keySplines="0.5 0 0.5 1" repeatCount="indefinite" dur="1.4925373134328357s" begin="-0.25s"></animateTransform></circle><circle cx="38.519" cy="77.716" r="5"><animateTransform attributeName="transform" type="rotate" calcMode="spline" values="0 50 50;360 50 50" times="0;1" keySplines="0.5 0 0.5 1" repeatCount="indefinite" dur="1.4925373134328357s" begin="-0.312s"></animateTransform></circle><circle cx="31.737" cy="73.801" r="5"><animateTransform attributeName="transform" type="rotate" calcMode="spline" values="0 50 50;360 50 50" times="0;1" keySplines="0.5 0 0.5 1" repeatCount="indefinite" dur="1.4925373134328357s" begin="-0.375s"></animateTransform></circle><circle cx="26.199" cy="68.263" r="5"><animateTransform attributeName="transform" type="rotate" calcMode="spline" values="0 50 50;360 50 50" times="0;1" keySplines="0.5 0 0.5 1" repeatCount="indefinite" dur="1.4925373134328357s" begin="-0.437s"></animateTransform></circle><animateTransform attributeName="transform" type="rotate" calcMode="spline" values="0 50 50;0 50 50" times="0;1" keySplines="0.5 0 0.5 1" repeatCount="indefinite" dur="1.4925373134328357s"></animateTransform></g></svg></div></div>
+  <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+  <!-- Start of themathcompany Zendesk Widget script -->
+  <div id="zenToggle" class="zenDeskToggle" title="Hide Help"></div>
+  <script async="" id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=6fd82990-017d-47ea-8226-af401b6d7c3f"> </script>
+  
+
+
+<iframe data-product="web_widget" title="No content" role="presentation" tabindex="-1" allow="microphone *" aria-hidden="true" src="about:blank" style="width: 0px; height: 0px; border: 0px; position: absolute; top: -9999px;"></iframe><div><iframe title="Opens a widget where you can find more information" id="launcher" tabindex="-1" style="color-scheme: light; width: 0px; height: 50px; padding: 0px; margin: 10px 20px; position: fixed; bottom: 30px; overflow: visible; opacity: 0; border: 0px; z-index: 999998; transition-duration: 250ms; transition-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1); transition-property: opacity, top, bottom; top: -9999px; visibility: hidden;"></iframe></div></body></html>
